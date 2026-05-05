@@ -1,0 +1,206 @@
+
+Base URL: http://localhost:8080
+USER CONTROLLER -
+Base Path: /api/users
+
+1. CREATE USER
+   POST /api/users
+   Request Body:
+   {
+     "name": "John Doe",
+     "email": "john.doe@example.com",
+     "role": "USER",
+     "password": "password123"
+   }
+
+2. GET ALL USERS
+   GET /api/users
+   Description: Retrieves all users
+   
+   
+   [
+     {
+       "id": 1,
+       "name": "John Doe",
+       "email": "john.doe@example.com",
+       "role": "USER"
+     }
+   ]
+ FEEDBACK CONTROLLER
+Base Path: /api/feedback
+
+3. GIVE FEEDBACK
+   POST /api/feedback/give
+   Request Body:
+   {
+     "giverId": 1,
+     "receiverId": 2,
+     "groupId": 1,
+     "message": "Excellent collaboration and great results!",
+     "rating": 5
+   }
+  
+4. GET USER FEEDBACK
+   GET /api/feedback/user/{id}
+   
+   
+   Path Variable: id - User ID
+   [
+     {
+       "id": 1,
+       "receiverId": 2,
+       "groupId": 1,
+       "message": "Excellent collaboration and great results!",
+       "rating": 5,
+       "createdAt": "2024-01-01T10:00:00"
+     }
+   ]
+
+5. GET ALL FEEDBACK (ADMIN)
+   GET /api/feedback/admin
+   [
+     {
+       "id": 1,
+       "giverId": 1,
+       "receiverId": 2,
+       "groupId": 1,
+       "message": "Excellent collaboration and great results!",
+       "rating": 5,
+       "createdAt": "2024-01-01T10:00:00"
+     }
+   ]
+
+test data:
+baseUrl: http://localhost:8080
+
+ CREATE USER 
+Method: POST
+URL: {{baseUrl}}/api/users
+Headers:
+  Content-Type: application/json
+Body (raw JSON):
+{
+  "name": "John Doe",
+  "email": "john.doe@example.com",
+  "role": "USER",
+  "password": "password123"
+}
+Expected Response (200 OK):
+{
+  "id": 1,
+  "name": "John Doe",
+  "email": "john.doe@example.com",
+  "role": "USER",
+  "password": "password123"
+}
+
+SECOND USER 
+Method: POST
+URL: {{baseUrl}}/api/users
+Headers:
+  Content-Type: application/json
+Body (raw JSON):
+{
+  "name": "Jane Smith",
+  "email": "jane.smith@example.com",
+  "role": "USER",
+  "password": "password456"
+}
+
+ GET ALL USERS 
+Method: GET
+URL: {{baseUrl}}/api/users
+Expected Response (200 OK):
+[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "role": "USER"
+  },
+  {
+    "id": 2,
+    "name": "Jane Smith",
+    "email": "jane.smith@example.com",
+    "role": "USER"
+  }
+]
+
+ GIVE FEEDBACK 
+Method: POST
+URL: {{baseUrl}}/api/feedback/give
+Headers:
+  Content-Type: application/json
+Body (raw JSON):
+{
+  "giverId": 1,
+  "receiverId": 2,
+  "groupId": 1,
+  "message": "Great work on the project!",
+  "rating": 5
+}
+Expected Response (200 OK):
+{
+  "id": 1,
+  "giverId": 1,
+  "receiverId": 2,
+  "groupId": 1,
+  "message": "Great work on the project!",
+  "rating": 5,
+  "createdAt": "2024-01-01T10:00:00.000"
+}
+
+ GIVE ANOTHER FEEDBACK
+Method: POST
+URL: {{baseUrl}}/api/feedback/give
+Headers:
+  Content-Type: application/json
+Body (raw JSON):
+{
+  "giverId": 2,
+  "receiverId": 1,
+  "groupId": 1,
+  "message": "Thanks for your help!",
+  "rating": 4
+}
+
+Method: GET
+URL: {{baseUrl}}/api/feedback/user/2
+Expected Response (200 OK):
+[
+  {
+    "id": 1,
+    "receiverId": 2,
+    "groupId": 1,
+    "message": "Great work on the project!",
+    "rating": 5,
+    "createdAt": "2024-01-01T10:00:00.000"
+  }
+]
+
+Method: GET
+URL: {{baseUrl}}/api/feedback/admin
+Expected Response (200 OK):
+[
+  {
+    "id": 1,
+    "giverId": 1,
+    "receiverId": 2,
+    "groupId": 1,
+    "message": "Great work on the project!",
+    "rating": 5,
+    "createdAt": "2024-01-01T10:00:00.000"
+  },
+  {
+    "id": 2,
+    "giverId": 2,
+    "receiverId": 1,
+    "groupId": 1,
+    "message": "Thanks for your help!",
+    "rating": 4,
+    "createdAt": "2024-01-01T10:05:00.000"
+  }
+]
+
+
+
